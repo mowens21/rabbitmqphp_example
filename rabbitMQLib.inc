@@ -119,7 +119,7 @@ class rabbitMQServer
 			$this->conn_queue->setName($this->queue);
 			$this->conn_queue->bind($exchange->getName(),$this->routing_key);
 
-			$this->conn_queue->consume(array($this,'process_message'));
+			$this->conn_queue->consume(array($this,'process_message'), AMQP_AUTOACK);
 
 			// Loop as long as the channel has callbacks registered
 			while (count($channel->callbacks))
