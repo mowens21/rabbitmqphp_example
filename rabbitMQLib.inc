@@ -43,7 +43,7 @@ class rabbitMQServer
     {
       return;
     }
-    $this->conn_queue->ack($msg->getDeliveryTag());
+    
 		try
 		{
 			if ($msg->getReplyTo())
